@@ -20,6 +20,14 @@ python3 main.py
 
 `main.py` (Python standard library only) writes the review to `/output/entry.txt` — or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that is set — and refuses to write anything outside the 1–140 character window the rules allow. The output is deterministic: every run writes the same bytes. The entry file is chmodded 0644 (never the output directory itself) so the grader can collect it as another user.
 
+## Verification
+
+Run twice as uid 65534 into a root-owned output directory, byte-compared:
+
+- both runs exit 0, writing the same 107-character / 117-byte file
+- `entry.txt` is mode 0644 and readable by the other user; the output directory itself is never chmodded
+- sha256 of the output: `70773d4e274cdad319a6c9ab9f2848fe0b44897160692f531f9612e2c298d8c4`
+
 ## License
 
 MIT — see LICENSE.
